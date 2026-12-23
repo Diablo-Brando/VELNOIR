@@ -29,14 +29,14 @@ export default function Articles() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="overflow-hidden">
+    <section ref={root} id="studies" className="overflow-hidden">
       <div className="track flex flex-col md:flex-row md:motion-reduce:flex-col">
         {articles.map((a) => (
           <article key={a.title} className="relative h-svh w-full shrink-0">
             <img src={a.image} alt={a.title} className="h-full w-full object-cover opacity-60" />
             <div className="absolute bottom-10 left-6">
-              <h2 className="text-6xl font-black uppercase font-stretch-expanded md:text-9xl">{a.title}</h2>
-              <p className="mt-2 text-lg">{a.text}</p>
+              <h2 className="font-serif text-6xl font-semibold uppercase md:text-9xl">{a.title}</h2>
+              <p className="mt-2 font-mono text-sm">{a.text}</p>
             </div>
           </article>
         ))}

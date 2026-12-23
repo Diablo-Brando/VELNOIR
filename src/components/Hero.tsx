@@ -12,10 +12,16 @@ export default function Hero() {
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".letter", { yPercent: 110, stagger: 0.06, duration: 1, ease: "power4.out" });
+      gsap.from(".rise", {
+            y: 60,
+            opacity: 0,
+            stagger: 0.12,
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: root.current, start: "top 50%" },
+        });
       gsap.to(".hero-img", {
-        scale: 1.2,
-        yPercent: 10,
+        scale: 1.15,
         ease: "none",
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
       });
@@ -23,13 +29,24 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative h-svh overflow-hidden">
-      <img src="/hero.jpg" alt="Velnoir latest drop" className="hero-img h-full w-full object-cover opacity-70" />
-      <h1 aria-label="Velnoir" className="absolute inset-x-0 bottom-6 flex justify-center overflow-hidden text-[15vw] font-black leading-none font-stretch-expanded">
-        {"VELNOIR".split("").map((c, i) => (
-          <span key={i} aria-hidden className="letter inline-block">{c}</span>
-        ))}
-      </h1>
+    <section ref={root} id="top" className="relative flex h-svh items-end overflow-hidden bg-deep">
+      <img src="/hero.jpg" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover object-[75%_center]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/60 to-transparent" />
+      <div className="relative max-w-xl px-5 pb-10 md:px-8">
+        <p className="rise inline-block rounded-full border border-band bg-band/60 px-3 py-1 font-mono text-xs uppercase">
+          Collection 02, pre-order open
+        </p>
+        <h1 className="rise mt-4 font-serif text-5xl font-semibold uppercase leading-none md:text-7xl">
+          Presence <em className="font-normal lowercase">over</em> noise.
+        </h1>
+        <p className="rise mt-4 text-muted">
+          420 GSM obsidian cotton, brutalist proportions, and reflective gothic sigils for those who move in silence.
+        </p>
+        <div className="rise mt-6 flex flex-wrap gap-3 font-mono text-xs uppercase">
+          <a href="#shop" className="rounded-full bg-accent px-5 py-3 text-deep">Shop Drop #02</a>
+          <a href="#studies" className="rounded-full border border-line px-5 py-3">Nocturnal studies</a>
+        </div>
+      </div>
     </section>
   );
 }

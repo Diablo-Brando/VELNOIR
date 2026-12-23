@@ -1,0 +1,58 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const nav = [["Campaign", "#top"], ["Studies", "#studies"], ["Drop #02", "#shop"], ["Atelier", "#atelier"]];
+
+export default function Header() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const brand = root.current!.querySelector<HTMLElement>(".brand")!;
+    const small = () => 130 / brand.offsetWidth; // lebar akhir 130px
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: { start: 0, end: () => window.innerHeight, scrub: true, invalidateOnRefresh: true },
+      });
+      tl.fromTo(brand,
+        {
+          x: () => (window.innerWidth - brand.offsetWidth) / 2 - brand.offsetLeft,
+          y: () => (window.innerHeight - brand.offsetHeight) / 2 - brand.offsetTop,
+          scale: 1,
+        },
+        { x: 0, y: 0, scale: small, ease: "none" }
+      );
+      tl.fromTo(".chrome", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 0.8);
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(brand, { scale: small });
+    });
+
+    gsap.set(brand, { autoAlpha: 1 });
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }, { scope: root });
+
+  return (
+    <header ref={root} className="font-mono text-xs uppercase">
+      <a href="#opening" aria-label="Velnoir" className="brand invisible fixed left-5 top-4 z-30 flex origin-top-left items-center whitespace-nowrap font-serif text-[13vw] font-semibold leading-none">
+        <img src="/logo.png" alt="" className="mx-[0.08em] h-[0.9em] w-[0.9em] object-contain" />
+        VELNOIR
+      </a>
+      <nav className="chrome fixed left-1/2 top-4 z-20 hidden -translate-x-1/2 gap-1 rounded-full border border-line bg-deep/80 p-1 md:flex">
+        {nav.map(([name, href]) => (
+          <a key={name} href={href} className="rounded-full px-3 py-1.5 hover:bg-band">{name}</a>
+        ))}
+      </nav>
+      <a href="#shop" className="chrome fixed right-5 top-4 z-20 rounded-full bg-accent px-4 py-2 text-deep">Order</a>
+    </header>
+  );
+}
