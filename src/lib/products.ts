@@ -4,8 +4,21 @@ export const articles = [
 ];
 
 export const products = [
-  { name: "Nightfall Hoodie", price: 289000, image: "/p1.jpg" },
-  { name: "Nightfall Crewneck", price: 249000, image: "/p2.jpg" },
-  { name: "Static Hoodie", price: 299000, image: "/p3.jpg" },
-  { name: "Static Crewneck", price: 259000, image: "/p4.jpg" },
+  {
+    name: "Hoodie",
+    price: 289000,
+    colors: [
+      { name: "Black", hex: "#111111", image: "/blackhoodie.webp" },
+      { name: "Grey", hex: "#8b8d91", image: "/greyhoodie.webp" },
+    ],
+  },
+  {
+    name: "Crewneck",
+    price: 249000,
+    colors: [
+      { name: "Black", hex: "#111111", image: "/blackcrewneck.webp" },
+      { name: "Grey", hex: "#8b8d91", image: "/greycrewneck.webp" },
+      { name: "White", hex: "#f2f2f2", image: "/whitecrewneck.webp" },
+    ],
+  },
 ];

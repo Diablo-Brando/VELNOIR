@@ -23,18 +23,24 @@ export default function Hero() {
             ease: "power4.out",
             scrollTrigger: { trigger: root.current, start: "top 50%" },
         });
-      gsap.to(".hero-img", {
-        scale: 1.15,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-      });
+      gsap.fromTo(".hero-img",
+        { yPercent: -8, scale: 1.2 },
+        {
+          yPercent: 8,
+          scale: 1.2,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true },
+        }
+      );
     });
   }, { scope: root });
 
   return (
     <section ref={root} id="top" className="relative flex h-svh items-end overflow-hidden bg-deep">
-      <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover object-[75%_center]" />
-      <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/60 to-transparent" />
+      <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover object-[75%_center] opacity-80" />
+      <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/50 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-deep to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg to-transparent" />
       <div className="relative max-w-3xl px-5 pb-10 md:px-8">
         <p className="rise inline-block rounded-full border border-band bg-band/60 px-3 py-1 font-mono text-xs uppercase">
           <span className="shimmer-text">Collection 02, pre-order open</span>

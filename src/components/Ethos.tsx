@@ -4,6 +4,9 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import dynamic from "next/dynamic";
+
+const DarkVeil = dynamic(() => import("@/components/DarkVeil"), { ssr: false });
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -22,7 +25,10 @@ export default function Ethos() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="atelier" className="flex min-h-svh flex-col items-center justify-center px-5 py-24 text-center">
+    <section ref={root} id="atelier" className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 py-24 text-center">
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-30 [mask-image:linear-gradient(transparent,black_25%,black_75%,transparent)]">
+        <DarkVeil speed={0.4} />
+      </div>
       <h2 className="font-serif text-4xl font-semibold uppercase leading-tight md:text-6xl">
         <span className="line block">Redefining <em className="font-normal">silence,</em></span>
         <span className="line block">cutting <em className="font-normal">heavyweight</em> form</span>
