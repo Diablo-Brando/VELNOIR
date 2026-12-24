@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 export default function Footer() {
   return (
     <footer className="bg-band pt-16">
@@ -5,7 +7,7 @@ export default function Footer() {
         <div className="absolute -top-5 left-1/2 h-5 w-48 -translate-x-1/2 bg-deep [clip-path:polygon(12%_0,88%_0,100%_100%,0_100%)]" />
         <p className="font-mono text-xs uppercase">Velnoir® 2026</p>
         <p className="mt-4 font-serif text-4xl font-semibold uppercase md:text-6xl">
-          Always in <em className="font-normal">silence.</em>
+          <Reveal>Always in <em className="font-normal">silence.</em></Reveal>
         </p>
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 font-mono text-xs uppercase md:flex-row md:justify-between">
           <div className="flex justify-center gap-4">

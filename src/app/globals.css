@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
-  --font-mono: var(--font-label);
+  --font-mono: var(--font-body);
   --color-bg: #0F0E13;
   --color-deep: #0A090C;
   --color-band: #221C33;
@@ -14,3 +14,53 @@
 }
 
 body { background: var(--color-bg); color: var(--color-text); }
+
+@keyframes shine { to { background-position: -200% 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(60%); } }
+
+.skeleton {
+  background: linear-gradient(100deg, #17151d 40%, #2a2636 50%, #17151d 60%) 0 0 / 200% 100%;
+  animation: shine 1.4s linear infinite;
+}
+.shimmer-text {
+  background: linear-gradient(100deg, #a09dab 40%, #fff 50%, #a09dab 60%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}
+.pop { display: inline-block; animation: pop 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .shimmer-text, .pop { animation: none; }
+}
+
+/* font judul: rapat dan tegas */
+.font-serif { letter-spacing: -0.04em; }
+.font-mono { letter-spacing: 0.08em; }
+h1 em, h2 em, p em { font-style: normal; color: var(--color-accent); }
+
+/* teks bergulir */
+.roll { display: block; overflow: hidden; line-height: 1.5; }
+.roll > span { display: block; position: relative; transition: translate 0.45s cubic-bezier(.7,0,.2,1); }
+.roll > span::after { content: attr(data-text) / ""; position: absolute; top: 100%; left: 0; width: 100%; }
+
+/* warna mengisi dari bawah */
+.fill {
+  background: linear-gradient(var(--color-text), var(--color-text)) bottom / 100% 0% no-repeat;
+  transition: background-size 0.45s cubic-bezier(.7,0,.2,1), color 0.45s;
+}
+
+.press {
+  transition: scale 0.2s ease, translate 0.2s ease, border-color 0.2s,
+    background-color 0.3s, background-size 0.45s cubic-bezier(.7,0,.2,1), color 0.45s;
+}
+.press:active { scale: 0.9; }
+
+@media (hover: hover) {
+  .press:hover { translate: 0 -3px; }
+  button.press:hover { border-color: var(--color-accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll > span, .fill { transition: none; }
+}

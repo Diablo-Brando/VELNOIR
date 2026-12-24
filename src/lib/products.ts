@@ -1,6 +1,6 @@
 export const articles = [
-  { title: "Nightfall", text: "Heavyweight basics for after dark.", image: "/art1.jpg" },
-  { title: "Static", text: "Washed black with a raw print.", image: "/art2.jpg" },
+  { title: "Volume 1", text: "Heavyweight basics for after dark.", image: "/vol1.webp" },
+  { title: "Volume 2", text: "Washed black with a raw print.", image: "/vol2.webp" },
 ];
 
 export const products = [

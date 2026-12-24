@@ -1,18 +1,16 @@
-import { Commissioner, Newsreader, Space_Mono } from "next/font/google";
-import SmoothScroll from "@/components/SmoothScroll";
+import { Inter, Inter_Tight } from "next/font/google";
 import Header from "@/components/Header";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
-const body = Commissioner({ subsets: ["latin"], variable: "--font-body" });
-const display = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display" });
-const label = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-label" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata = { title: "Velnoir" };
 
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${label.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body className="font-sans antialiased">
         <SmoothScroll />
         <Header />
