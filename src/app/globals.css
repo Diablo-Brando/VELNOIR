@@ -5,7 +5,7 @@
   --font-serif: var(--font-display);
   --font-mono: var(--font-body);
   --color-bg: #0F0E13;
-  --color-deep: #0A090C;
+  --color-deep: #0F0E13;
   --color-band: #221C33;
   --color-text: #E9E4F7;
   --color-muted: #A09DAB;
@@ -64,3 +64,7 @@ h1 em, h2 em, p em { font-style: normal; color: var(--color-accent); }
 @media (prefers-reduced-motion: reduce) {
   .roll > span, .fill { transition: none; }
 }
+
+.blend { mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+.cta { background: linear-gradient(#fff, #fff) left / 0% 100% no-repeat var(--color-accent); transition: background-size 0.5s; }
+.cta:hover { background-size: 100% 100%; }

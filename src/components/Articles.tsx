@@ -33,7 +33,9 @@ export default function Articles() {
       <div className="track flex flex-col md:flex-row md:motion-reduce:flex-col">
         {articles.map((a) => (
           <article key={a.title} className="relative h-svh w-full shrink-0 overflow-hidden">
-            <img src={a.image} alt={a.title} className="art-img h-full w-full object-cover opacity-70" />
+            <div className="blend absolute inset-0">
+              <img src={a.image} alt={a.title} className="art-img h-full w-full object-cover opacity-70" />
+            </div>
             <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-bg to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg to-transparent" />
             <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-bg to-transparent" />

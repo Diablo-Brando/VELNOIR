@@ -2,7 +2,7 @@ import Reveal from "@/components/Reveal";
 
 export default function Footer() {
   return (
-    <footer className="bg-band pt-16">
+    <footer className="bg-gradient-to-b from-bg to-band pt-32">
       <div className="relative bg-deep px-5 pb-8 pt-12 text-center">
         <div className="absolute -top-5 left-1/2 h-5 w-48 -translate-x-1/2 bg-deep [clip-path:polygon(12%_0,88%_0,100%_100%,0_100%)]" />
         <p className="font-mono text-xs uppercase">Velnoir® 2026</p>

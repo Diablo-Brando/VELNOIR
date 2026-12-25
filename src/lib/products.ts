@@ -6,7 +6,7 @@ export const articles = [
 export const products = [
   {
     name: "Hoodie",
-    price: 289000,
+    price: 219000,
     colors: [
       { name: "Black", hex: "#111111", image: "/blackhoodie.webp" },
       { name: "Grey", hex: "#8b8d91", image: "/greyhoodie.webp" },
@@ -14,7 +14,7 @@ export const products = [
   },
   {
     name: "Crewneck",
-    price: 249000,
+    price: 189000,
     colors: [
       { name: "Black", hex: "#111111", image: "/blackcrewneck.webp" },
       { name: "Grey", hex: "#8b8d91", image: "/greycrewneck.webp" },
