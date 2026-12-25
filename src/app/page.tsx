@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <main>
         <section id="opening" className="relative h-svh">
-          <div aria-hidden className="absolute inset-0 [mask-image:linear-gradient(#000_75%,transparent_95%)]">
+          <div aria-hidden className="absolute inset-0 [mask-image:linear-gradient(#000_85%,transparent_95%)]">
             <div className="pointer-events-none absolute inset-0 z-0">
               <Lightfall
                 colors={["#a855f7"]}
