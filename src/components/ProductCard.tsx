@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import Gallery from "@/components/Gallery";
 import SizeChart from "@/components/SizeChart";
@@ -51,7 +51,7 @@ export default function ProductCard({ name, price, colors, sizeChart }: Props) {
       </div>
 
       <div className="mt-3"><SizeChart title={name} rows={sizeChart} /></div>
-      
+
       <div className="mb-3 flex items-center gap-3 font-mono text-sm">
         <button aria-label="Kurangi" onClick={() => setQty(Math.max(1, qty - 1))} className="press h-9 w-9 rounded-full border border-line">−</button>
         <span key={qty} className="pop">{qty}</span>

@@ -4,10 +4,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import RollText from "@/components/RollText";
-import SizeChart from "@/components/SizeChart";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

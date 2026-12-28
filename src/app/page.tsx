@@ -46,7 +46,7 @@ export default function Home() {
         <Marquee />
         <Ethos />
         <Articles />
-        <section id="shop" className="light relative rounded-t-[2.5rem] px-5 pb-16 pt-20">
+        <section id="catalog" className="light relative rounded-t-[2.5rem] px-5 pb-16 pt-20">
           <h2 className="mb-10 text-center font-serif text-6xl uppercase md:text-8xl">Our Catalog</h2>
           <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
             {products.map((p) => <ProductCard key={p.name} {...p} />)}

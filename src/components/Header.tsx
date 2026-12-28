@@ -8,7 +8,7 @@ import RollText from "@/components/RollText";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const nav = [["Campaign", "#top"], ["Studies", "#studies"], ["Drop #02", "#shop"], ["Atelier", "#atelier"]];
+const nav = [["Campaign", "#top"], ["Articles", "#article"], ["Catalog", "#catalog"], ["About Us", "#about"]];
 
 export default function Header() {
   const root = useRef<HTMLElement>(null);

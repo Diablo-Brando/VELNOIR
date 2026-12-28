@@ -29,7 +29,7 @@ export default function Articles() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="studies" className="overflow-hidden">
+    <section ref={root} id="article" className="overflow-hidden">
       <div className="track flex flex-col md:flex-row md:motion-reduce:flex-col">
         {articles.map((a) => (
           <article key={a.title} className="relative h-svh w-full shrink-0 overflow-hidden">
