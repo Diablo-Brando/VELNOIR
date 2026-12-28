@@ -46,12 +46,14 @@ export default function Header() {
     <header ref={root} className="font-mono text-xs uppercase">
       <a href="#opening" aria-label="Velnoir" className="brand invisible fixed left-5 top-4 z-30 flex origin-top-left items-center whitespace-nowrap font-serif text-[13vw] font-semibold leading-none">
         <img src="/logovelnoir.webp" alt="" className="mx-[0.08em] h-[0.9em] w-[0.9em] object-contain" />
-        VELNOIR
+        <span className="[-webkit-text-stroke:4px_#000] [paint-order:stroke_fill]">VELNOIR</span>
       </a>
-      <nav className="chrome fixed left-1/2 top-4 z-20 hidden -translate-x-1/2 gap-1 rounded-full border border-line bg-deep/80 p-1 md:flex">
+      <nav className="nav-glass chrome invisible fixed left-1/2 top-4 z-20 hidden -translate-x-1/2 rounded-full md:flex">
         {nav.map(([name, href]) => (
-          <a key={name} href={href} className="press rounded-full px-3 py-1.5 transition-colors hover:bg-band">
-            <RollText text={name} />
+          <a key={name} href={href} aria-label={name} className="squiggle whitespace-nowrap rounded-full px-3 py-1.5">
+            {name.split("").map((c, i) => (
+              <span key={i} aria-hidden style={{ animationDelay: `${i * 35}ms` }} className="inline-block whitespace-pre">{c}</span>
+            ))}
           </a>
         ))}
       </nav>

@@ -3,9 +3,8 @@ import Ethos from "@/components/Ethos";
 import Articles from "@/components/Articles";
 import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
-import Reveal from "@/components/Reveal";
 import { products } from "@/lib/products";
-import LazyBg from "@/components/LazyBg";
+import Marquee from "@/components/Marquee";
 import Lightfall from "@/components/Lightfall";
 
 export default function Home() {
@@ -44,13 +43,12 @@ export default function Home() {
         </section>
         <div aria-hidden className="h-[3svh]" />
         <Hero />
+        <Marquee />
         <Ethos />
         <Articles />
-        <section id="shop" className="px-5 pt-24 pb-12 md:px-8">
-          <h2 className="mb-10 font-serif text-4xl font-semibold uppercase md:text-6xl">
-            <Reveal>Drop <em className="font-normal">#02</em></Reveal>
-          </h2>
-          <div className="mx-auto grid max-w-3xl gap-x-8 gap-y-16 sm:grid-cols-2">
+        <section id="shop" className="light relative rounded-t-[2.5rem] px-5 pb-16 pt-20">
+          <h2 className="mb-10 text-center font-serif text-6xl uppercase md:text-8xl">Our Catalog</h2>
+          <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
             {products.map((p) => <ProductCard key={p.name} {...p} />)}
           </div>
         </section>

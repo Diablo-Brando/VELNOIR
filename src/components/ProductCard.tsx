@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
+import Gallery from "@/components/Gallery";
+import SizeChart from "@/components/SizeChart";
 
-type Color = { name: string; hex: string; image: string };
-type Props = { name: string; price: number; colors: Color[] };
+type Color = { name: string; hex: string; image: string; gallery?: string[] };
+type Props = { name: string; price: number; colors: Color[]; sizeChart: string[][] };
 
-export default function ProductCard({ name, price, colors }: Props) {
+export default function ProductCard({ name, price, colors, sizeChart }: Props) {
   const [color, setColor] = useState(colors[0]);
   const [size, setSize] = useState("M");
   const [qty, setQty] = useState(1);
   const [sent, setSent] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
 
   const total = `Rp${(price * qty).toLocaleString("id-ID")}`;
   const text = `Halo Velnoir, saya mau pre-order ${name} warna ${color.name}, ukuran ${size}, jumlah ${qty}, total ${total}.`;
@@ -25,16 +27,14 @@ export default function ProductCard({ name, price, colors }: Props) {
 
   return (
     <div>
-      <button onClick={() => dialog.current?.showModal()} aria-label={`Lihat ${name}`}
+      <button onClick={() => setOpen(true)}
         className="skeleton relative block aspect-[4/5] w-full overflow-hidden">
         {colors.map((c) => (
           <img key={c.name} src={c.image} alt={`${name} ${c.name}`}
             className={`absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105 ${c.name === color.name ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
       </button>
-      <dialog ref={dialog} onClick={() => dialog.current?.close()} data-lenis-prevent className="m-auto bg-transparent backdrop:bg-black/90">
-        <img src={color.image} alt={`${name} ${color.name}`} className="max-h-[90svh]" />
-      </dialog>
+      <Gallery title={`${name} ${color.name}`} images={[color.image, ...(color.gallery ?? [])]} open={open} onClose={() => setOpen(false)} />
 
       <h3 className="mt-4 font-serif text-2xl">{name}</h3>
       <p className="overflow-hidden font-mono text-sm text-muted">
@@ -50,14 +50,8 @@ export default function ProductCard({ name, price, colors }: Props) {
         <span className="font-mono text-xs text-muted">{color.name}</span>
       </div>
 
-      <div className="my-3 flex flex-wrap gap-2 font-mono text-xs">
-        {["S", "M", "L", "XL"].map((s) => (
-          <button key={s} onClick={() => setSize(s)} aria-pressed={size === s}
-            className={`press h-9 w-9 rounded-full border ${size === s ? "border-accent bg-accent text-deep" : "border-line"}`}>
-            {s}
-          </button>
-        ))}
-      </div>
+      <div className="mt-3"><SizeChart title={name} rows={sizeChart} /></div>
+      
       <div className="mb-3 flex items-center gap-3 font-mono text-sm">
         <button aria-label="Kurangi" onClick={() => setQty(Math.max(1, qty - 1))} className="press h-9 w-9 rounded-full border border-line">−</button>
         <span key={qty} className="pop">{qty}</span>

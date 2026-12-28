@@ -1,13 +1,12 @@
-import { Inter, Inter_Tight, Geist } from "next/font/google";
+import { Inter, Geist, Anton } from "next/font/google";
 import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
+const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata = { title: "Velnoir" };
 
