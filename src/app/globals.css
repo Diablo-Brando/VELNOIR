@@ -118,3 +118,7 @@ h1 em, h2 em, p em { font-style: normal; color: var(--color-accent); }
   .nav-glass { transition: none; }
   .squiggle span { animation: none !important; }
 }
+
+.order-btn { background: #6D28D9; color: #0A0A0A; }
+.order-btn.press { transition: color .5s, background-color .5s, translate .2s, scale .2s; }
+.order-btn.on-catalog { background: #6D28D9; color: #fff; }

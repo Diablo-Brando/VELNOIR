@@ -6,9 +6,9 @@ import Gallery from "@/components/Gallery";
 import SizeChart from "@/components/SizeChart";
 
 type Color = { name: string; hex: string; image: string; gallery?: string[] };
-type Props = { name: string; price: number; colors: Color[]; sizeChart: string[][] };
+type Props = { name: string; originalPrice:number; price: number; colors: Color[]; sizeChart: string[][] };
 
-export default function ProductCard({ name, price, colors, sizeChart }: Props) {
+export default function ProductCard({ name, originalPrice, price, colors, sizeChart }: Props) {
   const [color, setColor] = useState(colors[0]);
   const [size, setSize] = useState("M");
   const [qty, setQty] = useState(1);
@@ -37,8 +37,12 @@ export default function ProductCard({ name, price, colors, sizeChart }: Props) {
       <Gallery title={`${name} ${color.name}`} images={[color.image, ...(color.gallery ?? [])]} open={open} onClose={() => setOpen(false)} />
 
       <h3 className="mt-4 font-serif text-2xl">{name}</h3>
-      <p className="overflow-hidden font-mono text-sm text-muted">
-        <span key={total} className="pop">{total}</span>
+      <p className="flex flex-wrap items-center gap-2 text-sm">
+        <s className="text-muted">Rp{(originalPrice * qty).toLocaleString("id-ID")}</s>
+        <span key={total} className="pop text-lg font-bold">{total}</span>
+        <span className="rounded-full bg-[#6D28D9] px-2 py-0.5 text-xs font-bold text-white">
+          {Math.floor((1 - price / originalPrice) * 100)}% off
+        </span>
       </p>
 
       <div className="mt-3 flex items-center gap-3">

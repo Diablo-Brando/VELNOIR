@@ -40,6 +40,14 @@ export default function Header() {
 
     gsap.set(brand, { autoAlpha: 1 });
     document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+    ScrollTrigger.create({
+      trigger: document.getElementById("catalog"),
+      start: "top 60px",
+      end: "bottom top",
+      refreshPriority: -1,
+      toggleClass: { targets: root.current!.querySelector(".order-btn"), className: "on-catalog" },
+    });
   }, { scope: root });
 
   return (
@@ -57,7 +65,7 @@ export default function Header() {
           </a>
         ))}
       </nav>
-      <a href="#shop" className="press chrome fixed right-5 top-4 z-20 rounded-full bg-accent px-4 py-2 text-deep">
+      <a href="#catalog" className="order-btn press chrome invisible fixed right-5 top-4 z-20 rounded-full px-4 py-2">
         <RollText text="Order" />
       </a>
     </header>

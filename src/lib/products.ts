@@ -7,6 +7,7 @@ export const products = [
   {
     name: "Hoodie",
     price: 219000,
+    originalPrice: 259000,
     colors: [
       { name: "Black", hex: "#111111", image: "/blackhoodie.webp", gallery: ["/blackhoodie2.jpg", "/blackhoodie3.jpg"] },
       { name: "Grey", hex: "#8b8d91", image: "/greyhoodie.webp", gallery: ["/blackhoodie2.jpg", "/blackhoodie3.jpg"] },
@@ -16,6 +17,7 @@ export const products = [
   {
     name: "Crewneck",
     price: 189000,
+    originalPrice: 209000,
     colors: [
       { name: "Black", hex: "#111111", image: "/blackcrewneck.webp", gallery: ["/blackhoodie2.jpg", "/blackhoodie3.jpg"] },
       { name: "Grey", hex: "#8b8d91", image: "/greycrewneck.webp", gallery: ["/blackhoodie2.jpg", "/blackhoodie3.jpg"] },
