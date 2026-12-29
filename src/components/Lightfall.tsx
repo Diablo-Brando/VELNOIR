@@ -68,7 +68,8 @@ float orb(float d, float r) {
 
 void main() {
   vec2 frag = gl_FragCoord.xy;
-  vec2 screen = (2.0 * frag - uView) / uView.x;
+  float viewScale = max(uView.x, uView.y);
+  vec2 screen = (2.0 * frag - uView) / viewScale;
   vec2 p = screen;
   mat2 warp = mat2(1.0);
 ${f.hasLens ? `  if (uLens.z > 0.0) {
@@ -98,7 +99,7 @@ ${f.hasLens ? `  if (uLens.z > 0.0) {
     (hit.y * stepX.z - hit.z * stepX.y) / ring,
     stepY.x,
     (hit.y * stepY.z - hit.z * stepY.y) / ring
-  ) * ${f.hasLens ? 'warp * ' : ''}(2.0 / uView.x);
+  ) * ${f.hasLens ? 'warp * ' : ''}(2.0 / viewScale);
 
   vec2 gradX = vec2(jacobian[0][0], jacobian[1][0]);
   vec2 gradTheta = vec2(jacobian[0][1], jacobian[1][1]);

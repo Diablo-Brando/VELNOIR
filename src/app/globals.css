@@ -169,3 +169,18 @@ img, video {
 @supports (corner-shape: squircle) {
   .iphone { corner-shape: squircle; border-radius: 44px; }
 }
+
+.shimmer-text {
+  background: linear-gradient(
+    105deg,
+    #a8b0b8 30%,
+    #d5dbe0 45%,
+    #ffffff 50%,
+    #d5dbe0 55%,
+    #a8b0b8 70%
+  ) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite;
+}

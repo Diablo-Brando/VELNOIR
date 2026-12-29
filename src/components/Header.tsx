@@ -59,7 +59,7 @@ export default function Header() {
       <div aria-hidden className="chrome invisible pointer-events-none fixed inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-deep/85 via-deep/45 to-transparent md:hidden" />
       <a href="#opening" aria-label="Velnoir" className="brand invisible fixed left-5 top-4 z-30 flex origin-top-left items-center whitespace-nowrap font-serif text-[14vw] font-semibold leading-none will-change-transform transform-gpu md:text-[13vw]">
         <img src="/logovelnoir.webp" alt="" width={64} height={64} decoding="async" className="mr-[0.03em] -my-[0.1em] h-[1.08em] w-[1.08em] -translate-y-[0.09em] object-contain" />
-        <span className="md:[-webkit-text-stroke:0.025em_#000] md:[paint-order:stroke_fill]">VELNOIR</span>
+        <span className="shimmer-text md:[-webkit-text-stroke:0.025em_#000] md:[paint-order:stroke_fill]">VELNOIR</span>
       </a>
       <nav className="nav-glass chrome invisible fixed left-1/2 top-4 z-20 hidden -translate-x-1/2 rounded-full md:flex">
         {nav.map(([name, href]) => (
