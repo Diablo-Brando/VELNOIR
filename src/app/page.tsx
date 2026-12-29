@@ -6,16 +6,13 @@ import Footer from "@/components/Footer";
 import { products } from "@/lib/products";
 import Marquee from "@/components/Marquee";
 import OpeningBg from "@/components/OpeningBg";
+import OpeningSink from "@/components/OpeningSink";
 
 export default function Home() {
   return (
     <>
       <main>
-        <section id="opening" className="relative h-svh">
-          <OpeningBg />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-bg to-transparent" />
-        </section>
-        <div aria-hidden className="h-[3svh]" />
+        <OpeningSink><OpeningBg /></OpeningSink>
         <Hero />
         <Marquee />
         <Ethos />

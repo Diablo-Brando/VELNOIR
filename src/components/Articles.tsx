@@ -34,7 +34,10 @@ export default function Articles() {
         {articles.map((a) => (
           <article key={a.title} className="relative h-svh w-full shrink-0 overflow-hidden">
             <div className="blend absolute inset-0">
-              <img src={a.image} alt={a.title} className="art-img h-full w-full object-cover opacity-70" />
+              <picture className="block h-full w-full">
+                <source media="(max-width: 767px)" srcSet={a.mobile} />
+                <img src={a.image} alt={a.title} className="art-img h-full w-full object-cover opacity-70" />
+              </picture>
             </div>
             <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-bg to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg to-transparent" />

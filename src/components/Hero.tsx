@@ -35,8 +35,11 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="top" className="relative flex h-svh items-end overflow-hidden">
-      <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover object-[75%_center]" />
+    <section ref={root} id="top" className="z-10 bg-bg relative flex h-svh items-end overflow-hidden">
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/hero-m.webp" />
+        <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover md:object-[75%_center]" />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent" />
       <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-deep to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-bg to-transparent" />

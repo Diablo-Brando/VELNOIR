@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import Gallery from "@/components/Gallery";
 import SizeChart from "@/components/SizeChart";
@@ -14,6 +14,12 @@ export default function ProductCard({ name, originalPrice, price, colors, sizeCh
   const [qty, setQty] = useState(1);
   const [sent, setSent] = useState(false);
   const [open, setOpen] = useState(false);
+  const [galleryMounted, setGalleryMounted] = useState(false);
+
+  const galleryImages = useMemo(
+    () => [color.image, ...(color.gallery ?? [])],
+    [color]
+  );
 
   const total = `Rp${(price * qty).toLocaleString("id-ID")}`;
   const text = `Halo Velnoir, saya mau pre-order ${name} warna ${color.name}, ukuran ${size}, jumlah ${qty}, total ${total}.`;
@@ -27,14 +33,16 @@ export default function ProductCard({ name, originalPrice, price, colors, sizeCh
 
   return (
     <div>
-      <button onClick={() => setOpen(true)}
-        className="skeleton relative block aspect-[4/5] w-full overflow-hidden">
+      <button onClick={() => { setGalleryMounted(true); setOpen(true); }}
+        className="iphone skeleton relative block aspect-[4/5] w-full">
         {colors.map((c) => (
           <img key={c.name} src={c.image} alt={`${name} ${c.name}`}
             className={`absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105 ${c.name === color.name ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
       </button>
-      <Gallery title={`${name} ${color.name}`} images={[color.image, ...(color.gallery ?? [])]} open={open} onClose={() => setOpen(false)} />
+      {galleryMounted && (
+        <Gallery title={`${name} ${color.name}`} images={galleryImages} open={open} onClose={() => setOpen(false)} />
+      )}
 
       <h3 className="mt-4 font-serif text-2xl">{name}</h3>
       <p className="flex flex-wrap items-center gap-2 text-sm">

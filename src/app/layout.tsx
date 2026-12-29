@@ -1,6 +1,7 @@
 import { Inter, Geist, Anton } from "next/font/google";
 import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
+import ProtectImages from "@/components/ProtectImages";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={cn(body.variable, display.variable, "font-sans", geist.variable)}>
       <body className="font-sans antialiased">
+        <ProtectImages />
         <SmoothScroll />
         <Header />
         {children}

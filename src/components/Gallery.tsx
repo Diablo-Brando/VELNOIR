@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 type Props = { title: string; images: string[]; open: boolean; onClose: () => void };
@@ -8,35 +8,164 @@ type Props = { title: string; images: string[]; open: boolean; onClose: () => vo
 export default function Gallery({ title, images, open, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const snapRestore = useRef(0);
+  const lastWheel = useRef(0);
+  const jumping = useRef(false);
+  const metrics = useRef({ cardStep: 0, setWidth: 0 });
+
+  const n = images.length;
+  const pad = n > 1 ? 2 : 0;
+  const loop = useMemo(() => {
+    if (n <= 1) return images;
+    const head = Array.from({ length: pad }, (_, i) => images[(n - pad + i + n) % n]);
+    const tail = Array.from({ length: pad }, (_, i) => images[i % n]);
+    return [...head, ...images, ...tail];
+  }, [images, n, pad]);
+
+  const jumpTo = useCallback((t: HTMLDivElement, nextLeft: number) => {
+    jumping.current = true;
+    t.style.scrollSnapType = "none";
+    t.scrollLeft = nextLeft;
+    cancelAnimationFrame(snapRestore.current);
+    snapRestore.current = requestAnimationFrame(() => {
+      t.style.scrollSnapType = "";
+      jumping.current = false;
+    });
+  }, []);
+
+  const wrapIfNeeded = useCallback(
+    (t: HTMLDivElement, force = false) => {
+      if (n < 2 || jumping.current) return;
+      const { cardStep, setWidth } = metrics.current;
+      if (!cardStep || !setWidth) return;
+      const leftBound = force ? (pad - 0.5) * cardStep : (pad - 1) * cardStep;
+      const rightBound = force ? (pad + n - 0.5) * cardStep : (pad + n) * cardStep;
+      if (t.scrollLeft <= leftBound) jumpTo(t, t.scrollLeft + setWidth);
+      else if (t.scrollLeft >= rightBound) jumpTo(t, t.scrollLeft - setWidth);
+    },
+    [n, pad, jumpTo]
+  );
 
   useEffect(() => {
     if (!open) return;
-    dialog.current?.showModal();
-    track.current?.scrollTo({ left: 0 });
-    document.documentElement.style.overflow = "hidden";
-    return () => { document.documentElement.style.overflow = ""; };
-  }, [open]);
+    const dlg = dialog.current;
+    const t = track.current;
+    if (!dlg || !t) return;
 
-  const slide = (dir: number) =>
-    track.current?.scrollBy({ left: dir * (track.current.firstElementChild!.clientWidth + 16), behavior: "smooth" });
+    if (!dlg.open) dlg.showModal();
+    document.documentElement.style.overflow = "hidden";
+
+    const measure = (centerOnInit: boolean) => {
+      const children = t.children;
+      if (children.length === 0) return;
+      const first = children[0] as HTMLElement;
+      const cardWidth = first.offsetWidth;
+      const gap = children.length > 1 ? (children[1] as HTMLElement).offsetLeft - first.offsetLeft - cardWidth : 16;
+      const cardStep = cardWidth + gap;
+      const setWidth = n > 1 ? n * cardStep : 0;
+      metrics.current = { cardStep, setWidth };
+
+      if (centerOnInit) {
+        jumpTo(t, pad * cardStep);
+      }
+    };
+
+    const supportsScrollEnd = "onscrollend" in window;
+    const onScroll = () => {
+      wrapIfNeeded(t, false);
+      if (!supportsScrollEnd) {
+        clearTimeout(idle.current);
+        idle.current = setTimeout(() => wrapIfNeeded(t, true), 120);
+      }
+    };
+    const onScrollEnd = () => wrapIfNeeded(t, true);
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheel.current < 280) return;
+      lastWheel.current = now;
+      const step = metrics.current.cardStep;
+      if (!step) return;
+      wrapIfNeeded(t, true);
+      t.scrollBy({ left: Math.sign(e.deltaY) * step, behavior: "smooth" });
+    };
+
+    const ro = new ResizeObserver(() => measure(false));
+    ro.observe(t);
+    measure(true);
+
+    t.addEventListener("scroll", onScroll, { passive: true });
+    if (supportsScrollEnd) t.addEventListener("scrollend", onScrollEnd, { passive: true });
+    t.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      clearTimeout(idle.current);
+      cancelAnimationFrame(snapRestore.current);
+      ro.disconnect();
+      t.removeEventListener("scroll", onScroll);
+      if (supportsScrollEnd) t.removeEventListener("scrollend", onScrollEnd);
+      t.removeEventListener("wheel", onWheel);
+      document.documentElement.style.overflow = "";
+    };
+  }, [open, n, pad, loop, jumpTo, wrapIfNeeded]);
+
+  const slide = (dir: number) => {
+    const t = track.current;
+    const step = metrics.current.cardStep;
+    if (!t || !step) return;
+    wrapIfNeeded(t, true);
+    t.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   return (
-    <dialog ref={dialog} onClose={onClose} data-lenis-prevent aria-label={title}
-      className="gallery m-0 h-svh max-h-none w-screen max-w-none bg-deep/95 p-0 text-text">
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      data-lenis-prevent
+      aria-label={title}
+      className="gallery m-0 h-svh max-h-none w-screen max-w-none bg-deep/95 p-0 text-text"
+    >
       <div className="flex h-full flex-col justify-center gap-4">
         <div className="flex items-center justify-between px-5">
           <p className="font-serif text-2xl uppercase">{title}</p>
-          <button onClick={() => dialog.current?.close()} aria-label="Tutup" className="press rounded-full border border-line p-3"><X size={20} /></button>
+          <button onClick={() => dialog.current?.close()} aria-label="Tutup" className="press rounded-full border border-line p-3">
+            <X size={20} />
+          </button>
         </div>
-        <div ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-contain px-5 [scrollbar-width:none]">
-          {images.map((src, i) => (
-            <img key={src} src={src} alt={`${title} foto ${i + 1}`} style={{ animationDelay: `${i * 90}ms` }}
-              className="shot aspect-[4/5] w-[min(82vw,56svh)] shrink-0 snap-center object-cover" />
-          ))}
+        <div
+          ref={track}
+          className="gallery-track relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc(50%_-_min(41vw,28svh))] [scrollbar-width:none]"
+        >
+          {loop.map((src, i) => {
+              const dist = Math.abs(i - pad);
+              const animate = n > 1 ? dist <= 1 : true;
+              return (
+                <div
+                  key={`${src}-${i}`}
+                  style={animate ? { animationDelay: `${dist * 70}ms` } : undefined}
+                  className={`${animate ? "shot " : ""}gallery-card iphone aspect-[4/5] w-[min(82vw,56svh)] shrink-0 snap-center`}
+                >
+                  <img
+                    src={src}
+                    alt={`${title} foto ${(((i - pad) % n) + n) % n + 1}`}
+                    decoding="async"
+                    draggable={false}
+                    className="gallery-img h-full w-full object-cover"
+                  />
+                </div>
+              );
+            })}
         </div>
         <div className="flex justify-center gap-3">
-          <button onClick={() => slide(-1)} aria-label="Sebelumnya" className="press rounded-full border border-line p-3"><ArrowLeft size={20} /></button>
-          <button onClick={() => slide(1)} aria-label="Berikutnya" className="press rounded-full border border-line p-3"><ArrowRight size={20} /></button>
+          <button onClick={() => slide(-1)} aria-label="Sebelumnya" className="press rounded-full border border-line p-3">
+            <ArrowLeft size={20} />
+          </button>
+          <button onClick={() => slide(1)} aria-label="Berikutnya" className="press rounded-full border border-line p-3">
+            <ArrowRight size={20} />
+          </button>
         </div>
       </div>
     </dialog>

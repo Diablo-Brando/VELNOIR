@@ -53,8 +53,8 @@ export default function Header() {
   return (
     <header ref={root} className="font-mono text-xs uppercase">
       <a href="#opening" aria-label="Velnoir" className="brand invisible fixed left-5 top-4 z-30 flex origin-top-left items-center whitespace-nowrap font-serif text-[13vw] font-semibold leading-none">
-        <img src="/logovelnoir.webp" alt="" className="mx-[0.08em] h-[0.9em] w-[0.9em] object-contain" />
-        <span className="[-webkit-text-stroke:4px_#000] [paint-order:stroke_fill]">VELNOIR</span>
+        <img src="/logovelnoir.webp" alt="" className="mr-[0.03em] -my-[0.1em] h-[1.08em] w-[1.08em] -translate-y-[0.09em] object-contain" />
+        <span className="[-webkit-text-stroke:0.025em_#000] [paint-order:stroke_fill]">VELNOIR</span>
       </a>
       <nav className="nav-glass chrome invisible fixed left-1/2 top-4 z-20 hidden -translate-x-1/2 rounded-full md:flex">
         {nav.map(([name, href]) => (
