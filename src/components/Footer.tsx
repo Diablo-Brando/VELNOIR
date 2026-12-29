@@ -1,4 +1,9 @@
 import Reveal from "@/components/Reveal";
+import RollText from "@/components/RollText";
+
+const waNumber = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");
+const waText = encodeURIComponent("Halo Velnoir, saya mau tanya soal produk.");
+const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waText}` : "#catalog";
 
 export default function Footer() {
   return (
@@ -10,13 +15,19 @@ export default function Footer() {
           <Reveal>Always in <em className="font-normal">silence.</em></Reveal>
         </p>
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 font-mono text-xs uppercase md:flex-row md:justify-between">
-          <div className="flex justify-center gap-4">
-            <a href="#top">Campaign</a><a href="#studies">Studies</a><a href="#shop">Drop #02</a>
+          <div className="flex justify-center gap-5">
+            <a href="#top" className="footer-link"><RollText text="Campaign" /></a>
+            <a href="#article" className="footer-link"><RollText text="Articles" /></a>
+            <a href="#catalog" className="footer-link"><RollText text="Catalog" /></a>
           </div>
           <p className="text-muted">© 2026 Velnoir. All rights reserved.</p>
-          <div className="flex justify-center gap-4">
-            <a href="https://instagram.com/usernamelo">Instagram</a>
-            <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER}`}>WhatsApp</a>
+          <div className="flex justify-center gap-5">
+            <a href="https://www.instagram.com/velnoirwearrr.co/" target="_blank" rel="noopener noreferrer" className="footer-link">
+              <RollText text="Instagram" />
+            </a>
+            <a href={waHref} target={waNumber ? "_blank" : undefined} rel={waNumber ? "noopener noreferrer" : undefined} className="footer-link">
+              <RollText text="WhatsApp" />
+            </a>
           </div>
         </div>
       </div>
