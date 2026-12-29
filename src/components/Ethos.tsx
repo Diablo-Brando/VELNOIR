@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,15 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Ethos() {
   const root = useRef<HTMLElement>(null);
+  const [isMobile, setIsMobile] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
@@ -27,7 +36,7 @@ export default function Ethos() {
   return (
     <section ref={root} id="about" className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 py-40 md:py-48 text-center">
       <div aria-hidden className="absolute inset-0 -z-10 opacity-30 [mask-image:linear-gradient(transparent,black_25%,black_75%,transparent)]">
-        <DarkVeil speed={0.4} />
+        <DarkVeil speed={0.4} dpr={isMobile ? 0.75 : 1.5} quality={isMobile ? 0.3 : 0.5} />
       </div>
       <h2 className="font-serif text-4xl font-semibold uppercase leading-tight md:text-6xl">
         <span className="line block">Redefining <em className="font-normal">silence,</em></span>

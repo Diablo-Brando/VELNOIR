@@ -8,7 +8,12 @@ export default function Reveal({ children, delay = 0 }: { children: React.ReactN
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setShow(true); },
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShow(true);
+          observer.disconnect();
+        }
+      },
       { rootMargin: "0px 0px -10% 0px" }
     );
     observer.observe(ref.current!);

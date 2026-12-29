@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import Gallery from "@/components/Gallery";
 import SizeChart from "@/components/SizeChart";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type Color = { name: string; hex: string; image: string; gallery?: string[] };
 type Props = { name: string; originalPrice:number; price: number; colors: Color[]; sizeChart: string[][] };
@@ -23,7 +24,7 @@ export default function ProductCard({ name, originalPrice, price, colors, sizeCh
 
   const total = `Rp${(price * qty).toLocaleString("id-ID")}`;
   const text = `Halo Velnoir, saya mau pre-order ${name} warna ${color.name}, ukuran ${size}, jumlah ${qty}, total ${total}.`;
-  const link = `https://wa.me/${process.env.NEXT_PUBLIC_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  const link = buildWhatsAppUrl(text);
 
   useEffect(() => {
     if (!sent) return;
@@ -34,9 +35,9 @@ export default function ProductCard({ name, originalPrice, price, colors, sizeCh
   return (
     <div>
       <button onClick={() => { setGalleryMounted(true); setOpen(true); }}
-        className="iphone skeleton relative block aspect-[4/5] w-full">
+        className="iphone relative block aspect-[4/5] w-full bg-band/50">
         {colors.map((c) => (
-          <img key={c.name} src={c.image} alt={`${name} ${c.name}`}
+          <img key={c.name} src={c.image} alt={`${name} ${c.name}`} loading="lazy" decoding="async"
             className={`absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105 ${c.name === color.name ? "opacity-100" : "pointer-events-none opacity-0"}`} />
         ))}
       </button>

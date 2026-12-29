@@ -1,9 +1,8 @@
 import Reveal from "@/components/Reveal";
 import RollText from "@/components/RollText";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const waNumber = (process.env.NEXT_PUBLIC_WA_NUMBER ?? "").replace(/\D/g, "");
-const waText = encodeURIComponent("Halo Velnoir, saya mau tanya soal produk.");
-const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waText}` : "#catalog";
+const waHref = buildWhatsAppUrl("Halo Velnoir, saya mau tanya soal produk.");
 
 export default function Footer() {
   return (
@@ -25,7 +24,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/velnoirwearrr.co/" target="_blank" rel="noopener noreferrer" className="footer-link">
               <RollText text="Instagram" />
             </a>
-            <a href={waHref} target={waNumber ? "_blank" : undefined} rel={waNumber ? "noopener noreferrer" : undefined} className="footer-link">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="footer-link">
               <RollText text="WhatsApp" />
             </a>
           </div>

@@ -15,13 +15,16 @@ export default function Hero() {
   useGSAP(() => {
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".rise", {
-            y: 60,
-            opacity: 0,
-            stagger: 0.12,
-            duration: 1,
-            ease: "power4.out",
-            scrollTrigger: { trigger: root.current, start: "top 50%" },
-        });
+        y: 60,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 1,
+        ease: "power4.out",
+        scrollTrigger: { trigger: root.current, start: "top 50%" },
+      });
+    });
+
+    gsap.matchMedia().add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(".hero-img",
         { yPercent: -8, scale: 1.2 },
         {
@@ -35,10 +38,10 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="top" className="z-10 bg-bg relative flex h-svh items-end overflow-hidden">
+    <section ref={root} id="top" className="z-10 bg-bg relative flex min-h-svh items-end overflow-hidden pt-24">
       <picture>
         <source media="(max-width: 767px)" srcSet="/hero-m.webp" />
-        <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" className="hero-img absolute inset-0 h-full w-full object-cover md:object-[75%_center]" />
+        <img src="/hero.webp" alt="Model wearing a Velnoir hoodie" fetchPriority="high" decoding="async" className="hero-img absolute inset-0 h-full w-full object-cover md:object-[75%_center]" />
       </picture>
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent" />
       <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-deep to-transparent" />
@@ -52,7 +55,7 @@ export default function Hero() {
         <div className="rise mt-4 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-sm text-sm text-text/80">Small pre-order runs. Once a drop closes, it's gone.</p>
           <div className="flex gap-3 text-xs font-bold uppercase">
-            <a href="#shop" className="press fill-accent rounded-full px-6 py-3"><RollText text="Pre-order now" /></a>
+            <a href="#catalog" className="press fill-accent rounded-full px-6 py-3"><RollText text="Pre-order now" /></a>
           </div>
         </div>
       </div>

@@ -36,7 +36,7 @@ export default function Articles() {
             <div className="blend absolute inset-0">
               <picture className="block h-full w-full">
                 <source media="(max-width: 767px)" srcSet={a.mobile} />
-                <img src={a.image} alt={a.title} className="art-img h-full w-full object-cover opacity-70" />
+                <img src={a.image} alt={a.title} loading="lazy" decoding="async" className="art-img h-full w-full object-cover opacity-70" />
               </picture>
             </div>
             <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-bg to-transparent" />
