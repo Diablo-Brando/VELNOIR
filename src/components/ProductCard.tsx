@@ -63,9 +63,28 @@ export default function ProductCard({ name, originalPrice, price, colors, sizeCh
         <span className="font-mono text-xs text-muted">{color.name}</span>
       </div>
 
-      <div className="mt-3"><SizeChart title={name} rows={sizeChart} /></div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 font-mono text-xs" role="group" aria-label={`Pilih ukuran ${name}`}>
+          {sizeChart.map(([s]) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setSize(s)}
+              aria-pressed={s === size}
+              className={`press h-8 min-w-9 rounded-full border px-3 uppercase transition-colors ${
+                s === size
+                  ? "border-accent bg-accent font-bold text-white"
+                  : "border-line text-text hover:border-accent"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        <SizeChart title={name} rows={sizeChart} />
+      </div>
 
-      <div className="mb-3 flex items-center gap-3 font-mono text-sm">
+      <div className="mb-3 mt-3 flex items-center gap-3 font-mono text-sm">
         <button aria-label="Kurangi" onClick={() => setQty(Math.max(1, qty - 1))} className="press h-9 w-9 rounded-full border border-line">−</button>
         <span key={qty} className="pop">{qty}</span>
         <button aria-label="Tambah" onClick={() => setQty(Math.min(10, qty + 1))} className="press h-9 w-9 rounded-full border border-line">+</button>

@@ -15,18 +15,19 @@ export default function Gallery({ title, images, open, onClose }: Props) {
   const metrics = useRef({ cardStep: 0, setWidth: 0 });
 
   const n = images.length;
-  const pad = n > 1 ? 2 : 0;
+  const copies = n > 1 ? 5 : 1;
+  const midCopy = Math.floor(copies / 2);
+  const midStart = midCopy * n;
   const loop = useMemo(() => {
     if (n <= 1) return images;
-    const head = Array.from({ length: pad }, (_, i) => images[(n - pad + i + n) % n]);
-    const tail = Array.from({ length: pad }, (_, i) => images[i % n]);
-    return [...head, ...images, ...tail];
-  }, [images, n, pad]);
+    return Array.from({ length: copies }, () => images).flat();
+  }, [images, n, copies]);
 
   const jumpTo = useCallback((t: HTMLDivElement, nextLeft: number) => {
     jumping.current = true;
     t.style.scrollSnapType = "none";
     t.scrollLeft = nextLeft;
+    void t.offsetWidth;
     cancelAnimationFrame(snapRestore.current);
     snapRestore.current = requestAnimationFrame(() => {
       t.style.scrollSnapType = "";
@@ -34,17 +35,20 @@ export default function Gallery({ title, images, open, onClose }: Props) {
     });
   }, []);
 
-  const wrapIfNeeded = useCallback(
-    (t: HTMLDivElement, force = false) => {
+  const recenterIfNeeded = useCallback(
+    (t: HTMLDivElement) => {
       if (n < 2 || jumping.current) return;
       const { cardStep, setWidth } = metrics.current;
       if (!cardStep || !setWidth) return;
-      const leftBound = force ? (pad - 0.5) * cardStep : (pad - 1) * cardStep;
-      const rightBound = force ? (pad + n - 0.5) * cardStep : (pad + n) * cardStep;
-      if (t.scrollLeft <= leftBound) jumpTo(t, t.scrollLeft + setWidth);
-      else if (t.scrollLeft >= rightBound) jumpTo(t, t.scrollLeft - setWidth);
+      const index = Math.round(t.scrollLeft / cardStep);
+      const normalized = ((index % n) + n) % n;
+      const targetIndex = midStart + normalized;
+      if (index !== targetIndex) {
+        const offset = t.scrollLeft - index * cardStep;
+        jumpTo(t, targetIndex * cardStep + offset);
+      }
     },
-    [n, pad, jumpTo]
+    [n, midStart, jumpTo]
   );
 
   useEffect(() => {
@@ -67,19 +71,20 @@ export default function Gallery({ title, images, open, onClose }: Props) {
       metrics.current = { cardStep, setWidth };
 
       if (centerOnInit) {
-        jumpTo(t, pad * cardStep);
+        jumpTo(t, midStart * cardStep);
       }
     };
 
     const supportsScrollEnd = "onscrollend" in window;
     const onScroll = () => {
-      wrapIfNeeded(t, false);
-      if (!supportsScrollEnd) {
-        clearTimeout(idle.current);
-        idle.current = setTimeout(() => wrapIfNeeded(t, true), 120);
-      }
+      if (jumping.current) return;
+      clearTimeout(idle.current);
+      idle.current = setTimeout(() => recenterIfNeeded(t), supportsScrollEnd ? 180 : 120);
     };
-    const onScrollEnd = () => wrapIfNeeded(t, true);
+    const onScrollEnd = () => {
+      clearTimeout(idle.current);
+      recenterIfNeeded(t);
+    };
 
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
@@ -89,7 +94,7 @@ export default function Gallery({ title, images, open, onClose }: Props) {
       lastWheel.current = now;
       const step = metrics.current.cardStep;
       if (!step) return;
-      wrapIfNeeded(t, true);
+      recenterIfNeeded(t);
       t.scrollBy({ left: Math.sign(e.deltaY) * step, behavior: "smooth" });
     };
 
@@ -110,13 +115,13 @@ export default function Gallery({ title, images, open, onClose }: Props) {
       t.removeEventListener("wheel", onWheel);
       document.documentElement.style.overflow = "";
     };
-  }, [open, n, pad, loop, jumpTo, wrapIfNeeded]);
+  }, [open, n, midStart, loop, jumpTo, recenterIfNeeded]);
 
   const slide = (dir: number) => {
     const t = track.current;
     const step = metrics.current.cardStep;
     if (!t || !step) return;
-    wrapIfNeeded(t, true);
+    recenterIfNeeded(t);
     t.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
@@ -140,7 +145,7 @@ export default function Gallery({ title, images, open, onClose }: Props) {
           className="gallery-track relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[calc(50%_-_min(41vw,28svh))] [scrollbar-width:none]"
         >
           {loop.map((src, i) => {
-              const dist = Math.abs(i - pad);
+              const dist = Math.abs(i - midStart);
               const animate = n > 1 ? dist <= 1 : true;
               return (
                 <div
@@ -150,7 +155,8 @@ export default function Gallery({ title, images, open, onClose }: Props) {
                 >
                   <img
                     src={src}
-                    alt={`${title} foto ${(((i - pad) % n) + n) % n + 1}`}
+                    alt={`${title} foto ${(((i - midStart) % n) + n) % n + 1}`}
+                    loading="eager"
                     decoding="async"
                     draggable={false}
                     className="gallery-img h-full w-full object-cover"
